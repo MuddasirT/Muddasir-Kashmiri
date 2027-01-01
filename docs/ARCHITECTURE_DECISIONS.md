@@ -29,3 +29,11 @@ Record confirmed decisions here. Proposals belong in architecture documents unti
 - **Decision under consideration:** Use AOSP as the mobile OS foundation.
 - **Rationale:** It offers an Android platform foundation and a route to native Android application compatibility.
 - **Validation needed:** Choose AOSP release, verify build host requirements and emulator support, and confirm integration approach.
+
+
+## ADR-005: The primary deliverable is an operating system, not a standalone app
+- **Date:** 2027-01-01
+- **Status:** Accepted
+- **Decision:** Muddasir-Kashmiri Mobile is developed as an OS project whose first major deliverable is a customized, bootable system image. A launcher is a component of the OS, not the project itself.
+- **Rationale:** The user explicitly clarified that the project is an operating system, not an Android application project.
+- **Consequence:** Prioritize AOSP/platform source, build infrastructure, system integration and boot validation. Do not substitute a standalone Android app/Gradle scaffold for OS development. Any system app work must be framed as a component of the OS architecture.
