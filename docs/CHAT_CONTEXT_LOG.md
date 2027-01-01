@@ -179,3 +179,26 @@ No Gradle sync, compilation, installation, runtime launch or screenshot has been
 3. Confirm JDK/Gradle/plugin/SDK compatibility and add a reproducible Gradle wrapper.
 4. Build and install on the `Medium_Phone` AVD.
 5. Capture and review the first screenshot before iterating on layout and behavior.
+
+
+### 2027-01-01 follow-up: Corrected implementation scope to OS development
+
+#### User clarification
+The user explicitly clarified: **“it OS project not app project”**. The primary project deliverable is the Muddasir-Kashmiri Mobile operating system, not a standalone Android app.
+
+#### Correction made
+- The initial standalone Compose Gradle app scaffold was created on branch `feature/mobile-compose-launcher` after the user approved a proposed structure, but that structure did not reflect the project's actual OS-level goal.
+- All seven files belonging to that standalone app scaffold were subsequently deleted from the feature branch. No standalone Android app scaffold is retained in the branch's current tree.
+- The branch is retained as a documentation-only scope-correction branch; the default `main` branch has not been changed by these actions.
+
+#### Confirmed direction
+- Primary deliverable: customized, bootable Muddasir-Kashmiri Mobile OS image.
+- AOSP remains the leading foundation proposal pending technical validation.
+- Launcher/system UI is a component integrated into the OS, not a replacement for the OS.
+- No AOSP checkout, platform code modification, custom image or OS boot has been completed.
+
+#### Next steps
+1. Define the AOSP source/build layout and target before creating code directories.
+2. Resolve the ARM64 Android 17 AVD versus supported AOSP/Cuttlefish target strategy.
+3. Plan a supported Linux x86-64 build host and obtain explicit cost approval before provisioning cloud infrastructure.
+4. Produce and boot a minimal customized OS image; then implement system UI as part of the OS.
