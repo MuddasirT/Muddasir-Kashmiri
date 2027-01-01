@@ -1,0 +1,46 @@
+# Muddasir-Kashmiri Mobile Roadmap
+
+_Last updated: 2027-01-01_
+
+| Phase | Goal | Status |
+|---|---|---|
+| 0 | Product definition, project memory and architecture baseline | In progress |
+| 1 | Development environment and AOSP/emulator feasibility | Not started |
+| 2 | Reproducible customized AOSP emulator image | Not started |
+| 3 | Original system UI, launcher and core experience | Not started |
+| 4 | Android application installation and compatibility validation | Not started |
+| 5 | AI assistant, local inference and permissioned tools | Not started |
+| 6 | Security, reliability, performance and update strategy | Not started |
+| 7 | Physical-device feasibility and supported-device work | Deferred |
+| 8 | Cross-device services and Desktop edition | Future |
+
+## Phase 0: Baseline
+Define requirements, architecture proposals, decisions and working agreements. Keep confirmed decisions separate from open choices.
+
+## Phase 1: Environment and feasibility
+Investigate Android Studio/SDK versions, emulator acceleration, virtual device profiles, AOSP release/build-host requirements, storage, memory, dependencies and whether builds should run locally or on Linux infrastructure.
+
+**Exit criterion:** documented, repeatable development environment plan.
+
+## Phase 2: Bootable emulator image
+Obtain and build the selected AOSP release using a supported host. Make a minimal traceable customization, boot it in Android Emulator, and capture exact commands, versions, logs and evidence.
+
+**Exit criterion:** customized system image boots reliably in the emulator.
+
+## Phase 3: System experience
+Define visual language; implement launcher/home experience; integrate navigation, settings entry points and essential UX; validate lifecycle, display sizes, accessibility and stability.
+
+## Phase 4: Android app compatibility
+Install and launch representative APKs. Validate permissions, notifications, background execution and storage. Maintain a compatibility test matrix and document limitations.
+
+## Phase 5: AI platform
+Define trust boundaries; integrate local inference; add voice and natural-language interaction; add constrained tools, user-controlled memory, audit history and optional cloud inference.
+
+## Phase 6: Hardening
+Threat-model privileged components and AI tool execution. Apply least privilege, sandboxing and resource limits. Test update/recovery paths, crashes, performance and privacy. Establish automated regression checks.
+
+## Phase 7: Physical-device feasibility
+Only after emulator milestones are stable, select a target device and verify bootloader policy, kernel sources, device tree, vendor components and hardware support. Do not promise compatibility before device-specific verification.
+
+## Phase 8: Wider ecosystem
+Desktop and cross-device capabilities remain long-term goals and are not prerequisites for the initial mobile prototype.
