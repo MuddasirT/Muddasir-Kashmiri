@@ -48,7 +48,12 @@ Known environment:
 - MacBook M4, 24 GB RAM, approximately 540 GB SSD capacity.
 - Existing Ollama setup and local Qwen3 models are candidates for experimentation.
 
-AOSP host requirements, build feasibility, emulator acceleration, disk use and toolchain compatibility must be checked before choosing a release and workflow. A dedicated Linux x86-64 environment may be required. Do not assume the Mac is a supported or optimal host for every AOSP build step.
+### AOSP host feasibility (researched 2027-01-01)
+- Current official AOSP build requirements specify 64-bit x86 Linux, at least 400 GB free disk and at least 64 GB RAM.
+- Official documentation says macOS has not been supported for Android OS development since Android 11.
+- The MacBook M4 is therefore not a supported host for a current full AOSP build under the published requirements.
+- Working direction: use the Mac for Android Studio, app/launcher development and emulator client work; evaluate a separate Linux x86-64 build host for full AOSP builds. This is a research finding, not yet an accepted infrastructure decision.
+- References: https://source.android.com/docs/setup/start/requirements and https://source.android.com/docs/setup/start
 
 ## Current implementation status
 **Planning / architecture only.** Not yet verified or implemented:
@@ -84,9 +89,10 @@ Append a dated entry to [CHAT_CONTEXT_LOG.md](docs/CHAT_CONTEXT_LOG.md) after me
 - When uncertain whether a detail is final, record it as a proposal or open question.
 
 ## Immediate next actions
-1. Inspect the local development environment.
-2. Check Android Studio, SDK, emulator and AOSP build options on the MacBook M4.
-3. Choose an initial emulator device profile and API level.
-4. Evaluate the AOSP release and build-host strategy.
-5. Create the smallest reproducible bootable customized emulator image.
-6. Record versions, commands, logs and verification evidence here.
+1. Inspect the local development environment and confirm available disk space.
+2. Check Android Studio, SDK and emulator versions on the MacBook M4.
+3. Evaluate Linux x86-64 build-host options against the official AOSP requirements.
+4. Choose an initial emulator/Cuttlefish target and API level.
+5. Evaluate the AOSP release and build-host strategy.
+6. Create the smallest reproducible bootable customized emulator image.
+7. Record versions, commands, logs and verification evidence here.
