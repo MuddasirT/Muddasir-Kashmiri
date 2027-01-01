@@ -57,3 +57,9 @@ A starter Android application has been added under `mobile/` on branch `feature/
 **Status:** Source scaffold created; build and emulator validation not yet performed.
 
 **Next exit checks:** Android Studio Gradle sync succeeds, app compiles, app installs and launches on `Medium_Phone`, and a baseline screenshot is captured. This remains an app-level prototype, not an AOSP-integrated launcher or OS image.
+
+
+## Scope clarification (2027-01-01)
+This is an **OS project**, not a standalone Android app project. The target deliverable remains a customized, bootable Muddasir-Kashmiri Mobile system image. The launcher and other Compose-based system UI may be developed as OS components later, but they do not replace the AOSP/platform build.
+
+No standalone Android Gradle app scaffold is retained in the repository. Before adding source, define the AOSP source/build layout, selected release/target and Linux build-host workflow. The next milestone is a reproducible OS build environment and minimal bootable customized image, not an independently installed app.
