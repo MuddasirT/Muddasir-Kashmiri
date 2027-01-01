@@ -12,6 +12,7 @@ _Status: Candidate stack. Validate versions and compatibility before implementat
 | Local inference | llama.cpp or another Android-compatible runtime | Benchmark on emulator and target hardware |
 | Local persistence | SQLite / Android platform storage | Select per component |
 | First test target | Android Emulator | Running, ADB verified |
+| AVD name | `Medium_Phone` | User-confirmed configured AVD name |
 | Emulator guest OS | Android 17, API 37 | User-provided ADB output |
 | Emulator guest ABI | arm64-v8a | User-provided ADB output |
 | Emulator product/device | sdk_gphone16k_arm64 / emu64a16k | User-provided ADB output |
@@ -20,7 +21,7 @@ _Status: Candidate stack. Validate versions and compatibility before implementat
 
 ## Verified emulator connection
 
-ADB reports one connected device: `emulator-5554`, state `device`, transport ID `1`. The guest reports Android 17 (API 37), ABI `arm64-v8a`, model/product `sdk_gphone16k_arm64`, device `emu64a16k`. The build fingerprint is a Google emulator image fingerprint, not a Muddasir-Kashmiri custom image. The AVD display name was not included in the supplied terminal output.
+ADB reports one connected device: `emulator-5554`, state `device`, transport ID `1`. The guest reports Android 17 (API 37), ABI `arm64-v8a`, model/product `sdk_gphone16k_arm64`, device `emu64a16k`. The build fingerprint is a Google emulator image fingerprint, not a Muddasir-Kashmiri custom image. The user later confirmed the configured AVD name is `Medium_Phone`. The shell could not resolve `emulator` by command name, but the executable exists under `~/Library/Android/sdk/emulator/emulator`; use its full path or add the SDK emulator and platform-tools directories to zsh PATH.
 
 This is a confirmed test environment, not evidence of a successful AOSP build or custom system image.
 
