@@ -1,0 +1,92 @@
+# Muddasir-Kashmiri Project Memory
+
+_Last updated: 2027-01-01_
+
+This is the canonical current-state handoff. Update it whenever a meaningful decision, milestone, test result, blocker or next step changes.
+
+## Product identity
+- Official name: **Muddasir-Kashmiri** (exact spelling and hyphenation).
+- First edition: **Muddasir-Kashmiri Mobile**.
+- Long-term ecosystem: Muddasir-Kashmiri Desktop.
+- Vision: an AI-native OS ecosystem supporting multiple application ecosystems under one controlled AI platform.
+- Vision phrase: **“One operating system. Three application ecosystems. One AI brain.”**
+- Do not rename this project Andy OS. Other Andy projects are separate.
+
+## Current priority
+- Mobile is the first and only active product-development target.
+- First runtime target: **Android Emulator**.
+- Build, boot and test in the emulator before attempting physical-device installation.
+- Do not flash a phone during the initial milestone.
+- First major success criterion: boot a customized Muddasir-Kashmiri Mobile system image in an Android Emulator.
+- A Compose launcher prototype can be an intermediate step, but a launcher alone is not the finished OS. The longer-term target is a customized AOSP-based system image.
+
+## Established product requirements
+- Run Android applications.
+- Have its own system identity, launcher, home screen, navigation and settings.
+- Integrate an intelligent assistant with natural-language and voice interaction.
+- Support local AI inference and offline-capable experiences where practical.
+- Allow optional cloud inference.
+- Provide memory and automation with user approval and control.
+- Enforce permission boundaries, sandboxing, resource limits and audit logs.
+- Eventually connect with Muddasir-Kashmiri Desktop.
+
+## Proposed mobile architecture
+These are working proposals, not all final decisions:
+- AOSP as the mobile OS foundation.
+- Android/Linux kernel and Android framework.
+- Kotlin and Jetpack Compose for Android-facing UI.
+- Kotlin and/or Rust for privileged system services, selected per use case.
+- Python, FastAPI and LangGraph for higher-level AI orchestration where appropriate.
+- llama.cpp or another suitable runtime for local inference.
+- SQLite / Android platform storage for local persistence.
+- Explicitly permissioned system APIs for AI tool execution.
+
+See [mobile architecture](docs/MOBILE_ARCHITECTURE.md) and [technology stack](docs/TECH_STACK.md).
+
+## Developer environment context
+Known environment:
+- MacBook M4, 24 GB RAM, approximately 540 GB SSD capacity.
+- Existing Ollama setup and local Qwen3 models are candidates for experimentation.
+
+AOSP host requirements, build feasibility, emulator acceleration, disk use and toolchain compatibility must be checked before choosing a release and workflow. A dedicated Linux x86-64 environment may be required. Do not assume the Mac is a supported or optimal host for every AOSP build step.
+
+## Current implementation status
+**Planning / architecture only.** Not yet verified or implemented:
+- AOSP source checkout or build.
+- Customized Android Emulator system image.
+- Custom launcher integrated into the system image.
+- AI assistant integrated into system services.
+- Android app compatibility test suite.
+- Physical-device image or deployment.
+
+## Project memory protocol
+GitHub is the canonical durable project memory. Chat conversations are working sessions; meaningful project context from those sessions must be captured here.
+
+For every meaningful project discussion, preserve:
+- requirements and constraints;
+- confirmed decisions and rationale;
+- proposals that remain unconfirmed;
+- architecture and technology changes;
+- research findings with source links and dates;
+- implementation changes and commit references;
+- test commands, environment, results and limitations;
+- blockers, risks, unresolved questions and next actions.
+
+Append a dated entry to [CHAT_CONTEXT_LOG.md](docs/CHAT_CONTEXT_LOG.md) after meaningful chat-derived discussions. Update the relevant living documents as the current state changes.
+
+### Accuracy and safety rules
+- Label items Decision, Proposal, Implemented, Tested or Open question as appropriate.
+- Never describe planned work as implemented.
+- Never claim a test/build succeeded without evidence.
+- Preserve historical decisions rather than silently rewriting them.
+- Never store passwords, API keys, tokens, private credentials or other secrets in GitHub.
+- Capture project-relevant context, not indiscriminate personal data.
+- When uncertain whether a detail is final, record it as a proposal or open question.
+
+## Immediate next actions
+1. Inspect the local development environment.
+2. Check Android Studio, SDK, emulator and AOSP build options on the MacBook M4.
+3. Choose an initial emulator device profile and API level.
+4. Evaluate the AOSP release and build-host strategy.
+5. Create the smallest reproducible bootable customized emulator image.
+6. Record versions, commands, logs and verification evidence here.
