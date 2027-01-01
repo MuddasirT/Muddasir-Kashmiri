@@ -5,7 +5,7 @@ _Last updated: 2027-01-01_
 | Phase | Goal | Status |
 |---|---|---|
 | 0 | Product definition, project memory and architecture baseline | In progress |
-| 1 | Development environment and AOSP/emulator feasibility | Not started |
+| 1 | Development environment and AOSP/emulator feasibility | In progress |
 | 2 | Reproducible customized AOSP emulator image | Not started |
 | 3 | Original system UI, launcher and core experience | Not started |
 | 4 | Android application installation and compatibility validation | Not started |
@@ -18,9 +18,13 @@ _Last updated: 2027-01-01_
 Define requirements, architecture proposals, decisions and working agreements. Keep confirmed decisions separate from open choices.
 
 ## Phase 1: Environment and feasibility
-Investigate Android Studio/SDK versions, emulator acceleration, virtual device profiles, AOSP release/build-host requirements, storage, memory, dependencies and whether builds should run locally or on Linux infrastructure.
+Confirmed: the user's Android Emulator is already installed and working. Android Studio, Android SDK and ADB are already available on the MacBook M4.
 
-**Exit criterion:** documented, repeatable development environment plan.
+Open infrastructure requirement: no Linux x86-64 AOSP build machine is currently available. Current official AOSP build requirements specify x86-64 Linux, at least 64 GB RAM and at least 400 GB free disk. The Mac remains the development workstation for Android app/launcher work. A temporary cloud x86-64 Linux VM is a candidate for AOSP builds, but no provider or VM has been selected or provisioned.
+
+A Google Cloud E2 standard VM with 16 vCPUs and 64 GB RAM is one possible x86 VM shape to evaluate; persistent disk is separate. Verify actual region availability, disk performance and full cost before provisioning. Do not select ARM-based instances for the documented x86-64 AOSP build host.
+
+**Exit criterion:** documented, repeatable development environment plan, including a cost-approved supported Linux build host or a clearly scoped alternative.
 
 ## Phase 2: Bootable emulator image
 Obtain and build the selected AOSP release using a supported host. Make a minimal traceable customization, boot it in Android Emulator, and capture exact commands, versions, logs and evidence.
