@@ -65,5 +65,28 @@ References:
 - **Not implemented:** no source checkout, AOSP build, customized system image or boot verification.
 - **Next:** inspect the Mac's Android Studio/SDK/emulator setup and available disk, then compare Linux x86-64 build-host options. Keep development emulator-first; no phone flashing.
 
+### 2027-01-01 follow-up: Existing emulator confirmed; no Linux build host
+
+#### User-confirmed environment
+- Android Emulator is already installed and working.
+- Android Studio, SDK and ADB are already set up.
+- No Linux x86-64 AOSP build machine is currently available.
+
+#### Infrastructure research
+Google Cloud Compute Engine documents E2 standard machine types including an x86 option with 16 vCPUs and 64 GB RAM. Persistent disk is separately billed. This could satisfy the AOSP minimum RAM/architecture when paired with a suitably sized disk, subject to confirming the selected VM's actual CPU architecture, region availability, disk performance and total cost. No cloud resource has been created or approved.
+
+References:
+- https://docs.cloud.google.com/compute/docs/general-purpose-machines
+- https://source.android.com/docs/setup/start/requirements
+
+#### Updated execution plan
+1. Continue Android-side launcher/system-experience development on the Mac immediately.
+2. Inspect the existing AVD identity, API level and image architecture using ADB.
+3. Evaluate a temporary cloud x86-64 Linux host for full AOSP compilation; do not incur charges until cost and configuration are approved.
+4. Build and boot a minimal customized AOSP emulator image, then integrate the original system experience.
+
+#### Status accuracy
+Emulator availability is user-confirmed, but no AVD properties have yet been inspected in this session. No cloud machine, AOSP checkout, customized image or launcher has been created or verified.
+
 ### Ongoing working agreement
 Meaningful requirements, decisions, chat context, architecture, implementation progress, test evidence, blockers and next steps must be recorded in this repository. Update this log and relevant living documents after meaningful sessions. Never commit secrets or credentials.
