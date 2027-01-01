@@ -11,12 +11,22 @@ _Status: Candidate stack. Validate versions and compatibility before implementat
 | AI orchestration | Python + FastAPI + LangGraph | Candidate for higher-level agent workflows |
 | Local inference | llama.cpp or another Android-compatible runtime | Benchmark on emulator and target hardware |
 | Local persistence | SQLite / Android platform storage | Select per component |
-| First test target | Android Emulator | Confirmed |
+| First test target | Android Emulator | Running, ADB verified |
+| Emulator guest OS | Android 17, API 37 | User-provided ADB output |
+| Emulator guest ABI | arm64-v8a | User-provided ADB output |
+| Emulator product/device | sdk_gphone16k_arm64 / emu64a16k | User-provided ADB output |
+| Emulator build fingerprint | google/sdk_gphone16k_arm64/emu64a16k:17/CP31.260623.012/16064790:user/dev-keys | User-provided ADB output |
 | Build system | AOSP build tools; Gradle for Android modules | Workflow to be established |
+
+## Verified emulator connection
+
+ADB reports one connected device: `emulator-5554`, state `device`, transport ID `1`. The guest reports Android 17 (API 37), ABI `arm64-v8a`, model/product `sdk_gphone16k_arm64`, device `emu64a16k`. The build fingerprint is a Google emulator image fingerprint, not a Muddasir-Kashmiri custom image. The AVD display name was not included in the supplied terminal output.
+
+This is a confirmed test environment, not evidence of a successful AOSP build or custom system image.
 
 ## Developer machine
 
-Known: MacBook M4, 24 GB RAM, approximately 540 GB SSD capacity, existing Ollama environment and Qwen3 model family for experimentation.
+Known: MacBook M4, 24 GB RAM, approximately 540 GB SSD capacity, existing Ollama environment and Qwen3 model family for experimentation. Android Studio, Android SDK and ADB are already installed.
 
 ## AOSP build-host feasibility research (2027-01-01)
 
@@ -25,6 +35,7 @@ Known: MacBook M4, 24 GB RAM, approximately 540 GB SSD capacity, existing Ollama
 - The user's Apple Silicon MacBook M4 with 24 GB RAM and approximately 540 GB SSD therefore does not meet the documented host requirements for a current full AOSP build.
 - Recommended path to validate: keep the Mac for Android Studio, app/launcher development and emulator-side work; use a separate supported Linux x86-64 build host for full AOSP source/build. Do not start a full checkout on the Mac based on unsupported assumptions.
 - AOSP documentation also shows a Cuttlefish phone target example: `aosp_cf_x86_64_only_phone-aosp_current-userdebug`. Confirm the chosen branch and emulator workflow before adopting it.
+- The currently working guest is ARM64, whereas the cited Cuttlefish example is x86-64. Do not assume the image architectures are interchangeable. Choose the target deliberately and test host/emulator compatibility.
 
 Sources:
 - https://source.android.com/docs/setup/start/requirements
