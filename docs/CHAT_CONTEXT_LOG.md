@@ -88,5 +88,37 @@ References:
 #### Status accuracy
 Emulator availability is user-confirmed, but no AVD properties have yet been inspected in this session. No cloud machine, AOSP checkout, customized image or launcher has been created or verified.
 
+### 2027-01-01 follow-up: Emulator details supplied by user
+
+#### Verified device output
+The user shared the following output from the existing Android Emulator:
+- ADB device: `emulator-5554`, state `device`, transport ID `1`.
+- Product: `sdk_gphone16k_arm64`.
+- Model: `sdk_gphone16k_arm64`.
+- Device: `emu64a16k`.
+- Android version: `17`.
+- API level: `37`.
+- Guest ABI: `arm64-v8a`.
+- Build fingerprint: `google/sdk_gphone16k_arm64/emu64a16k:17/CP31.260623.012/16064790:user/dev-keys`.
+
+The AVD name was not present in the pasted output because the output of `emulator -list-avds` was not included.
+
+#### Interpretation and limits
+- The emulator is connected and ready for Android app/launcher development.
+- The fingerprint identifies a Google Android Emulator image. It is not a Muddasir-Kashmiri build.
+- This output does not prove an AOSP source build or customized system image exists.
+- The guest ABI is ARM64. AOSP/Cuttlefish build target and emulator compatibility must be chosen deliberately; do not assume an x86_64 target will run as the same guest image.
+
+#### Current status
+- **Tested by user:** ADB sees the emulator in `device` state and reports Android 17 / API 37 / ARM64 properties.
+- **Not yet inspected:** AVD display name, Android Studio version, installed SDK package inventory, emulator package version and available Mac disk space.
+- **Not implemented:** custom launcher, AOSP checkout, custom system image or AI system service.
+
+#### Next actions
+1. Begin a Kotlin/Jetpack Compose launcher prototype targeting the existing API 37 ARM64 emulator, after checking whether the repository already contains an Android app project.
+2. Capture the AVD name with `emulator -list-avds` and Android Studio/SDK versions when convenient.
+3. Keep the cloud Linux x86-64 AOSP host as an unprovisioned infrastructure option; review total cost before creating it.
+4. Preserve emulator-first testing and no physical-device flashing.
+
 ### Ongoing working agreement
 Meaningful requirements, decisions, chat context, architecture, implementation progress, test evidence, blockers and next steps must be recorded in this repository. Update this log and relevant living documents after meaningful sessions. Never commit secrets or credentials.
