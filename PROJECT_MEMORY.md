@@ -137,3 +137,18 @@ Append a dated entry to [CHAT_CONTEXT_LOG.md](docs/CHAT_CONTEXT_LOG.md) after me
 4. Build and install on the confirmed `Medium_Phone` AVD.
 5. Capture a baseline screenshot and record exact build/runtime evidence.
 6. Continue launcher UX only after the first build is verified.
+
+
+### 2027-01-01 clarification: OS-level project scope reaffirmed
+- User explicitly corrected the implementation direction: this is an **operating-system project**, not a standalone Android application project.
+- The primary deliverable is a customized, bootable Muddasir-Kashmiri Mobile OS image, with AOSP as the leading foundation pending technical validation.
+- A launcher is one system-experience component within the OS. A standalone Compose app must not be treated as the project structure or primary deliverable.
+- The mistaken standalone Gradle app scaffold created during this session was removed from the working feature branch. The repository remains focused on OS architecture, source integration and eventual bootable image work.
+- Future implementation must distinguish clearly between: (1) host-side build/integration tooling, (2) OS source tree and platform changes, (3) system apps/components such as the launcher, and (4) the generated bootable system image.
+- No AOSP source checkout, platform modification, system image or bootable OS has been created yet.
+
+#### Correct next steps
+1. Define the OS source/build repository layout and supported AOSP baseline before adding application-only scaffolding.
+2. Confirm the intended emulator target and build-host strategy against the existing ARM64 Android 17 AVD.
+3. Establish a reproducible AOSP/Cuttlefish build environment on a supported Linux x86-64 host, subject to explicit cost approval; keep the Mac as the UI/design and emulator client workstation.
+4. Build a minimal customized OS image that boots, then integrate the Muddasir-Kashmiri system identity and system UI.
