@@ -14,7 +14,8 @@ This is the canonical current-state handoff. Update it whenever a meaningful dec
 
 ## Current priority
 - Mobile is the first and only active product-development target.
-- First runtime target: **Android Emulator**.
+- First runtime target: **Android Emulator**, confirmed already installed and working.
+- Android Studio, Android SDK and ADB are already available on the MacBook M4.
 - Build, boot and test in the emulator before attempting physical-device installation.
 - Do not flash a phone during the initial milestone.
 - First major success criterion: boot a customized Muddasir-Kashmiri Mobile system image in an Android Emulator.
@@ -46,14 +47,18 @@ See [mobile architecture](docs/MOBILE_ARCHITECTURE.md) and [technology stack](do
 ## Developer environment context
 Known environment:
 - MacBook M4, 24 GB RAM, approximately 540 GB SSD capacity.
+- Android Studio, Android SDK and ADB already installed.
+- Android Emulator confirmed working.
 - Existing Ollama setup and local Qwen3 models are candidates for experimentation.
+- No Linux x86-64 AOSP build machine is currently available.
 
 ### AOSP host feasibility (researched 2027-01-01)
 - Current official AOSP build requirements specify 64-bit x86 Linux, at least 400 GB free disk and at least 64 GB RAM.
 - Official documentation says macOS has not been supported for Android OS development since Android 11.
 - The MacBook M4 is therefore not a supported host for a current full AOSP build under the published requirements.
-- Working direction: use the Mac for Android Studio, app/launcher development and emulator client work; evaluate a separate Linux x86-64 build host for full AOSP builds. This is a research finding, not yet an accepted infrastructure decision.
-- References: https://source.android.com/docs/setup/start/requirements and https://source.android.com/docs/setup/start
+- Working direction: use the Mac for Android Studio, app/launcher development and emulator client work; evaluate a temporary cloud Linux x86-64 build host for full AOSP builds.
+- Google Cloud E2 standard VM types include an x86 option with 16 vCPUs and 64 GB RAM; storage is separately billed. This is a candidate only, not a selected or provisioned machine. Verify region, price and disk configuration before use. Avoid ARM VM types for the documented x86-64 AOSP build host.
+- References: https://source.android.com/docs/setup/start/requirements, https://source.android.com/docs/setup/start, https://docs.cloud.google.com/compute/docs/general-purpose-machines
 
 ## Current implementation status
 **Planning / architecture only.** Not yet verified or implemented:
@@ -89,10 +94,9 @@ Append a dated entry to [CHAT_CONTEXT_LOG.md](docs/CHAT_CONTEXT_LOG.md) after me
 - When uncertain whether a detail is final, record it as a proposal or open question.
 
 ## Immediate next actions
-1. Inspect the local development environment and confirm available disk space.
-2. Check Android Studio, SDK and emulator versions on the MacBook M4.
-3. Evaluate Linux x86-64 build-host options against the official AOSP requirements.
-4. Choose an initial emulator/Cuttlefish target and API level.
-5. Evaluate the AOSP release and build-host strategy.
-6. Create the smallest reproducible bootable customized emulator image.
-7. Record versions, commands, logs and verification evidence here.
+1. Inspect the existing AVD identity, Android API level, emulator image architecture and available ADB connection.
+2. Begin the Android-side launcher/system-experience prototype on the Mac without waiting for AOSP cloud infrastructure.
+3. Evaluate a temporary x86-64 Linux cloud build host with at least 64 GB RAM and 400 GB free disk; do not provision until cost is reviewed and approved.
+4. Select and sync a specific AOSP release/manifest on the build host.
+5. Build a minimal customized emulator image and boot it in the existing Android Emulator.
+6. Record versions, commands, logs and verification evidence here.
