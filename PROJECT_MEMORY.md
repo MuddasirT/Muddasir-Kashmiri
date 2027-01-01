@@ -14,7 +14,7 @@ This is the canonical current-state handoff. Update it whenever a meaningful dec
 
 ## Current priority
 - Mobile is the first and only active product-development target.
-- First runtime target: **Android Emulator**, confirmed already installed and working.
+- First runtime target: **Android Emulator**, confirmed connected and running.
 - Android Studio, Android SDK and ADB are already available on the MacBook M4.
 - Build, boot and test in the emulator before attempting physical-device installation.
 - Do not flash a phone during the initial milestone.
@@ -42,13 +42,19 @@ These are working proposals, not all final decisions:
 - SQLite / Android platform storage for local persistence.
 - Explicitly permissioned system APIs for AI tool execution.
 
-See [mobile architecture](docs/MOBILE_ARCHITECTURE.md) and [technology stack](docs/TECH_STACK.md).
+See [mobile architecture](docs/MOBILE_ARCHITECTURE.md), [technology stack](docs/TECH_STACK.md), and [architecture decisions](docs/ARCHITECTURE_DECISIONS.md).
 
 ## Developer environment context
 Known environment:
 - MacBook M4, 24 GB RAM, approximately 540 GB SSD capacity.
 - Android Studio, Android SDK and ADB already installed.
-- Android Emulator confirmed working.
+- Android Emulator is running and visible to ADB as `emulator-5554`.
+- Emulator product: `sdk_gphone16k_arm64`; model: `sdk_gphone16k_arm64`; device: `emu64a16k`.
+- Guest OS reports Android 17, API level 37.
+- Guest ABI: `arm64-v8a`.
+- Build fingerprint: `google/sdk_gphone16k_arm64/emu64a16k:17/CP31.260623.012/16064790:user/dev-keys`.
+- This identifies the current Google Android Emulator image. It is not a Muddasir-Kashmiri build and does not establish that an AOSP image has been compiled.
+- The AVD name was not included in the pasted output; retrieve it with `emulator -list-avds` if needed.
 - Existing Ollama setup and local Qwen3 models are candidates for experimentation.
 - No Linux x86-64 AOSP build machine is currently available.
 
@@ -61,7 +67,7 @@ Known environment:
 - References: https://source.android.com/docs/setup/start/requirements, https://source.android.com/docs/setup/start, https://docs.cloud.google.com/compute/docs/general-purpose-machines
 
 ## Current implementation status
-**Planning / architecture only.** Not yet verified or implemented:
+**Planning / architecture and environment verification only.** Not yet verified or implemented:
 - AOSP source checkout or build.
 - Customized Android Emulator system image.
 - Custom launcher integrated into the system image.
@@ -94,9 +100,10 @@ Append a dated entry to [CHAT_CONTEXT_LOG.md](docs/CHAT_CONTEXT_LOG.md) after me
 - When uncertain whether a detail is final, record it as a proposal or open question.
 
 ## Immediate next actions
-1. Inspect the existing AVD identity, Android API level, emulator image architecture and available ADB connection.
-2. Begin the Android-side launcher/system-experience prototype on the Mac without waiting for AOSP cloud infrastructure.
+1. Retrieve the AVD name and inspect installed emulator packages/system image metadata if needed.
+2. Start the Android-side launcher/system-experience prototype on the Mac.
 3. Evaluate a temporary x86-64 Linux cloud build host with at least 64 GB RAM and 400 GB free disk; do not provision until cost is reviewed and approved.
-4. Select and sync a specific AOSP release/manifest on the build host.
-5. Build a minimal customized emulator image and boot it in the existing Android Emulator.
-6. Record versions, commands, logs and verification evidence here.
+4. Decide whether to build an ARM64 Cuttlefish target matching the current guest architecture or use a supported x86-64 Cuttlefish target. Confirm the chosen branch and host/emulator workflow before committing to either.
+5. Select and sync a specific AOSP release/manifest on the build host.
+6. Build a minimal customized emulator image and boot it in the existing Android Emulator or a compatible Cuttlefish workflow.
+7. Record versions, commands, logs and verification evidence here.
