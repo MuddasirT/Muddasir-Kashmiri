@@ -122,3 +122,19 @@ The AVD name was not present in the pasted output because the output of `emulato
 
 ### Ongoing working agreement
 Meaningful requirements, decisions, chat context, architecture, implementation progress, test evidence, blockers and next steps must be recorded in this repository. Update this log and relevant living documents after meaningful sessions. Never commit secrets or credentials.
+
+
+### 2027-01-01 follow-up: Medium Phone AVD selected
+
+#### User confirmation
+- The user supplied the configured Android Virtual Device name: `Medium_Phone`.
+- This is the selected medium-phone screen profile for the Muddasir-Kashmiri Mobile launcher prototype.
+- Continue using the already-connected emulator (`emulator-5554`) where it corresponds to this AVD; verify the running AVD before assuming the name maps to the connected instance.
+
+#### Tooling note
+- The shell returned `zsh: command not found: emulator` for the bare command.
+- The user then listed `~/Library/Android/sdk/emulator/`, confirming the emulator executable is installed at `~/Library/Android/sdk/emulator/emulator`.
+- Use the full executable path for AVD listing, or add `$ANDROID_HOME/emulator` and `$ANDROID_HOME/platform-tools` to the user's zsh PATH.
+
+#### Next action
+Run `~/Library/Android/sdk/emulator/emulator -list-avds` when needed to verify the AVD list. Then confirm the currently running device is the `Medium_Phone` AVD before UI screenshots or layout validation.
