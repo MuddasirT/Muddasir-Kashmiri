@@ -48,3 +48,12 @@ Only after emulator milestones are stable, select a target device and verify boo
 
 ## Phase 8: Wider ecosystem
 Desktop and cross-device capabilities remain long-term goals and are not prerequisites for the initial mobile prototype.
+
+
+### Phase 3 preparation: Compose launcher scaffold
+
+A starter Android application has been added under `mobile/` on branch `feature/mobile-compose-launcher`. It contains a static Compose home-screen concept and is intended for the user-confirmed `Medium_Phone` AVD.
+
+**Status:** Source scaffold created; build and emulator validation not yet performed.
+
+**Next exit checks:** Android Studio Gradle sync succeeds, app compiles, app installs and launches on `Medium_Phone`, and a baseline screenshot is captured. This remains an app-level prototype, not an AOSP-integrated launcher or OS image.
