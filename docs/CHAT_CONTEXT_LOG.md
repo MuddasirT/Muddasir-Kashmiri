@@ -138,3 +138,44 @@ Meaningful requirements, decisions, chat context, architecture, implementation p
 
 #### Next action
 Run `~/Library/Android/sdk/emulator/emulator -list-avds` when needed to verify the AVD list. Then confirm the currently running device is the `Medium_Phone` AVD before UI screenshots or layout validation.
+
+
+### 2027-01-01 follow-up: Repository inspection and initial Compose app scaffold
+
+#### Repository inspection
+The GitHub repository was inspected using its recursive Git tree. At the time of inspection, the repository contained only:
+- `PROJECT_MEMORY.md`, `README.md`, `ROADMAP.md`
+- `docs/ARCHITECTURE_DECISIONS.md`, `docs/CHAT_CONTEXT_LOG.md`, `docs/MOBILE_ARCHITECTURE.md`, `docs/TECH_STACK.md`
+
+There was no existing Android app module, Gradle project or application source tree. This justified creating a new `mobile/` project directory rather than overwriting an existing implementation.
+
+#### User approval
+The user explicitly approved the proposed repository structure and proceeding with the mobile project scaffold.
+
+#### Changes made
+Created branch `feature/mobile-compose-launcher` from `main` and added:
+- `mobile/settings.gradle.kts`
+- `mobile/build.gradle.kts`
+- `mobile/gradle.properties`
+- `mobile/app/build.gradle.kts`
+- `mobile/app/src/main/AndroidManifest.xml`
+- `mobile/app/src/main/java/com/muddasirkashmiri/mobile/MainActivity.kt`
+- `mobile/README.md`
+
+The first screen is a static Kotlin + Jetpack Compose concept with Muddasir-Kashmiri branding, an AI assistant panel and Applications/Settings tiles. Package/application ID is `com.muddasirkashmiri.mobile`; version is `0.1.0`. Initial build declarations: compileSdk/targetSdk 36, minSdk 26, JDK 17, AGP 8.13.2, Kotlin 2.2.21 and Compose BOM 2025.12.00.
+
+#### Important implementation boundaries
+- The UI tiles and assistant panel are visual placeholders; they do not yet launch apps, open system settings or invoke AI.
+- This is an ordinary Android application scaffold. It is not yet configured as the device's default launcher and is not integrated into AOSP/system image.
+- No Gradle wrapper JAR/scripts were added. A reproducible wrapper and compatible Gradle distribution still need to be established.
+- Build versions are initial declarations, not verified against the user's installed SDK/plugin environment.
+
+#### Validation status
+No Gradle sync, compilation, installation, runtime launch or screenshot has been performed yet. Do not describe the scaffold as build-tested or emulator-tested.
+
+#### Next steps
+1. Open `mobile/` in Android Studio.
+2. Sync Gradle and share any error output.
+3. Confirm JDK/Gradle/plugin/SDK compatibility and add a reproducible Gradle wrapper.
+4. Build and install on the `Medium_Phone` AVD.
+5. Capture and review the first screenshot before iterating on layout and behavior.
