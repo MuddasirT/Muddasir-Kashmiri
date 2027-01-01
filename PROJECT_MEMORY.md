@@ -100,7 +100,7 @@ Append a dated entry to [CHAT_CONTEXT_LOG.md](docs/CHAT_CONTEXT_LOG.md) after me
 - When uncertain whether a detail is final, record it as a proposal or open question.
 
 ## Immediate next actions
-1. Retrieve the AVD name and inspect installed emulator packages/system image metadata if needed.
+1. Use the confirmed `Medium_Phone` AVD for launcher UI work; inspect installed emulator packages/system image metadata if needed.
 2. Start the Android-side launcher/system-experience prototype on the Mac.
 3. Evaluate a temporary x86-64 Linux cloud build host with at least 64 GB RAM and 400 GB free disk; do not provision until cost is reviewed and approved.
 4. Decide whether to build an ARM64 Cuttlefish target matching the current guest architecture or use a supported x86-64 Cuttlefish target. Confirm the chosen branch and host/emulator workflow before committing to either.
