@@ -44,5 +44,26 @@ MacBook M4, 24 GB RAM, approximately 540 GB SSD capacity; existing Ollama setup 
 ### Explicitly not yet completed
 At the time of this entry, the repository was empty before this documentation initialization. No AOSP build, emulator image, launcher, AI system service or physical-device deployment has been completed or verified.
 
+### 2027-01-01 follow-up: Resume handoff and AOSP host feasibility
+
+#### Context
+The user asked to resume the OS project. The canonical repository handoff and architecture documents were re-read before continuing.
+
+#### Research finding
+Official AOSP documentation currently requires a 64-bit x86 Linux workstation, at least 400 GB free disk and at least 64 GB RAM for current source builds. It explicitly says macOS has not been supported for Android OS development since Android 11 (June 22, 2021).
+
+The user's MacBook M4 (Apple Silicon, 24 GB RAM, approximately 540 GB SSD) is therefore not a supported host for a current full AOSP build under the published requirements. This does not prevent using the Mac for Android Studio, Android app/launcher development or emulator client workflows.
+
+References:
+- https://source.android.com/docs/setup/start/requirements
+- https://source.android.com/docs/setup/start
+- https://source.android.com/docs/setup/build/building
+
+#### Current status
+- **Research completed:** current AOSP host requirements reviewed.
+- **Not yet decided:** where to run the full Linux x86-64 AOSP build.
+- **Not implemented:** no source checkout, AOSP build, customized system image or boot verification.
+- **Next:** inspect the Mac's Android Studio/SDK/emulator setup and available disk, then compare Linux x86-64 build-host options. Keep development emulator-first; no phone flashing.
+
 ### Ongoing working agreement
-Meaningful requirements, decisions, chat context, architecture, research, implementation progress, test evidence, blockers and next steps must be recorded in this repository. Update this log and relevant living documents after meaningful sessions. Never commit secrets or credentials.
+Meaningful requirements, decisions, chat context, architecture, implementation progress, test evidence, blockers and next steps must be recorded in this repository. Update this log and relevant living documents after meaningful sessions. Never commit secrets or credentials.
